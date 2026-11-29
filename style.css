@@ -694,28 +694,47 @@ a {
 
 @media (width < 600px) {
   .card-dots {
-    display: flex;
-    justify-content: center;
-  }
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 6px 0 0;
+}
 
-  .card-dots button {
-    width: 44px;
-    height: 44px;
-  }
+.card-dots button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
 
-  .card-dots button::before {
-    border-color: #78634c;
-    box-shadow: none;
-  }
+.card-dots button::before {
+  content: "";
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #78634c;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
 
-  .card-dots button[aria-current="true"]::before {
-    background: #78634c;
-  }
+.card-dots button[aria-current="true"]::before {
+  background: #78634c;
+}
 
-  .card-dots button:focus-visible {
-    outline: 2px solid #78634c;
-    outline-offset: -2px;
-  }
+.card-dots button:focus-visible {
+  outline: 2px solid #78634c;
+  outline-offset: -4px;
+}
 
   .site-header {
     position: relative;
