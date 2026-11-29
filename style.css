@@ -569,9 +569,116 @@ a {
   padding: 18px;
   font-size: 15px;
 }
-
+/* Tablet portrait layout */
 @media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .header-inner {
+    padding-inline: 24px;
+  }
+
+  .main-nav {
+    justify-content: flex-end;
+    column-gap: clamp(12px, 2vw, 19px);
+    row-gap: 4px;
+  }
+
+  .hero {
+    min-height: clamp(360px, 55vw, 500px);
+    padding-inline: clamp(32px, 7vw, 72px);
+  }
+
   .hero-title-main {
-    transform: translateX(0);
+    transform: none;
+  }
+
+  .history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .timeline-banner-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .timeline-banner-text {
+    flex-basis: 100%;
+  }
+
+  .subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .featured-section {
+    margin-block: 56px 40px;
+  }
+
+  .featured-article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .book-cover {
+    max-width: 220px;
+    justify-self: center;
+  }
+
+  .featured-text h2 {
+    font-size: 22px;
+    white-space: normal;
+  }
+}
+
+/* Keep card labels available on touch screens without a hover state. */
+@media (min-width: 600px) and (hover: none) and (pointer: coarse) {
+  .main-nav > a,
+  .nav-dropdown summary,
+  .main-nav .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .hero-dots button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .timeline-card-overlay,
+  .subject-card-copy {
+    inset: auto 0 0;
+    padding: 22px 10px 8px;
+    background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 82%) 42%);
+    opacity: 1;
+  }
+
+  .timeline-card-overlay {
+    gap: 2px;
+  }
+
+  .timeline-card-chinese,
+  .timeline-card-english {
+    font-size: clamp(16px, 2vw, 22px);
+  }
+
+  .timeline-card-dates {
+    font-size: 12px;
+  }
+
+  .subject-card-copy h3 {
+    margin: 0 0 4px;
+  }
+
+  .subject-card-copy p {
+    margin-bottom: 6px;
+  }
+
+  .subject-card:hover::after {
+    opacity: 0;
+  }
+
+  .subject-card:hover img {
+    transform: none;
   }
 }
