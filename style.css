@@ -569,3 +569,9 @@ a {
   padding: 18px;
   font-size: 15px;
 }
+
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero-title-main {
+    transform: translateX(0);
+  }
+}
